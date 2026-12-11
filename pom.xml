@@ -22,6 +22,8 @@
 		<swagger.version>1.6.12</swagger.version>
 		<testcontainers.version>1.21.4</testcontainers.version>
 		<flyway.version>11.20.3</flyway.version>
+		<postgresql.version>42.7.15</postgresql.version>
+		<logback.version>1.2.13</logback.version>
 	</properties>
 
 	<!-- Use BOM (Bill of materials) for JUnit & Spring Boot -->
@@ -43,6 +45,18 @@
 				<version>${spring-boot.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+
+			<!-- Override Spring Boot managed versions with patched releases -->
+			<dependency>
+				<groupId>ch.qos.logback</groupId>
+				<artifactId>logback-classic</artifactId>
+				<version>${logback.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>ch.qos.logback</groupId>
+				<artifactId>logback-core</artifactId>
+				<version>${logback.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -112,6 +126,7 @@
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
+			<version>${postgresql.version}</version>
 			<scope>runtime</scope>
 		</dependency>
 
