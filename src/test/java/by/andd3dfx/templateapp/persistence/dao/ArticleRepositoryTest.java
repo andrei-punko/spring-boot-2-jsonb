@@ -11,6 +11,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -21,6 +22,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 @ContextConfiguration(initializers = IntegrationTestInitializer.class)
 @SpringBootTest
+@Transactional
 class ArticleRepositoryTest {
 
     @Autowired

@@ -70,6 +70,8 @@ curl -i 'http://localhost:9080/articles?country=RU'
 curl -i 'http://localhost:9080/articles?country=RU&city=Moscow'
 ```
 
+At least one of `country` / `city` parameters is required: a request without both returns `400 Bad Request`.
+
 ### Get list of articles with pagination support:
 
 ```bash

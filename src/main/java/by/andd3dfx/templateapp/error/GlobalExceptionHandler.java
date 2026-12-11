@@ -1,6 +1,7 @@
 package by.andd3dfx.templateapp.error;
 
 import by.andd3dfx.templateapp.error.dto.ExceptionResponse;
+import by.andd3dfx.templateapp.error.exception.BadRequestException;
 import by.andd3dfx.templateapp.error.exception.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,14 @@ import java.time.LocalDateTime;
  */
 @ControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
+
+    /**
+     * 400.
+     */
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity handleBadRequestException(BadRequestException ex) {
+        return buildResponseEntity(ex, HttpStatus.BAD_REQUEST);
+    }
 
     /**
      * 404.

@@ -2,6 +2,7 @@ package by.andd3dfx.templateapp.controllers;
 
 import by.andd3dfx.templateapp.dto.ArticleDto;
 import by.andd3dfx.templateapp.dto.ArticleUpdateDto;
+import by.andd3dfx.templateapp.error.exception.BadRequestException;
 import by.andd3dfx.templateapp.services.IArticleService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -54,12 +55,15 @@ public class ArticleController {
     @ApiOperation(value = "Get articles by location", response = List.class)
     @ApiResponses(value = {
             @ApiResponse(code = 200, message = "Articles successfully retrieved"),
-            @ApiResponse(code = 404, message = "Articles not found"),
+            @ApiResponse(code = 400, message = "Neither country nor city is specified"),
     })
     @GetMapping
     public List<ArticleDto> getArticlesByLocation(
             @RequestParam(required = false, name = "country") String country,
             @RequestParam(required = false, name = "city") String city) {
+        if (country == null && city == null) {
+            throw new BadRequestException("At least one of 'country' or 'city' parameters should be specified");
+        }
         return articleService.getArticleByLocation(country, city);
     }
 

@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -20,6 +21,7 @@ import static org.hamcrest.Matchers.greaterThan;
 
 @ContextConfiguration(initializers = IntegrationTestInitializer.class)
 @SpringBootTest
+@Transactional
 public class ArticleRepositoryCustomImplTest {
 
     @Autowired
@@ -101,6 +103,13 @@ public class ArticleRepositoryCustomImplTest {
         assertThat("Wrong [1].summary", article2.getSummary(), is("HD"));
         assertThat("Wrong [1].location.country", article2.getLocation().getCountry(), is("BY"));
         assertThat("Wrong [1].location.city", article2.getLocation().getCity(), is("Brest"));
+    }
+
+    @Test
+    void getArticleByLocationWithQuoteInValue() {
+        var result = repository.getArticleByCountryNCity("O'Brien", null);
+
+        assertThat(result.isEmpty(), is(true));
     }
 
     @Test

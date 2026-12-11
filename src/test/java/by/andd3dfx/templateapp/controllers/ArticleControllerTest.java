@@ -12,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.io.IOException;
@@ -38,6 +39,7 @@ import static org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppC
 @ContextConfiguration(initializers = IntegrationTestInitializer.class)
 @SpringBootTest
 @WebAppConfiguration
+@Transactional
 class ArticleControllerTest {
 
     private MockMvc mockMvc;
@@ -288,20 +290,25 @@ class ArticleControllerTest {
     }
 
     /**
-     * Search by location using JSONB fields: location without any fields populated
+     * Search by location requires at least one filter to avoid unbounded responses
      */
     @Test
-    public void readArticlesByLocationWhenBothCountryAndCityAreNull() throws Exception {
-        var entity = buildArticle("Ivan", "HD", "FR", "Brest");
-        var entity2 = buildArticle("Vasily", "HD", "BY", "Brest");
-        var entity3 = buildArticle("Ivan-007", "4K", "BY", "Minsk");
-        repository.saveAll(List.of(entity, entity2, entity3));
+    public void readArticlesByLocationWithoutAnyFilter() throws Exception {
+        var exMsg = mockMvc.perform(get("/articles"))
+                .andExpect(status().isBadRequest())
+                .andReturn().getResolvedException().getMessage();
+        assertThat(exMsg, containsString("At least one of 'country' or 'city' parameters should be specified"));
+    }
 
-        mockMvc.perform(get("/articles"))
+    /**
+     * Search by location using JSONB fields: a value with a single quote shouldn't break the query
+     */
+    @Test
+    public void readArticlesByLocationWithQuoteInValue() throws Exception {
+        mockMvc.perform(get("/articles")
+                        .param("city", "O'Brien"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()", greaterThan(2)));
-
-        repository.deleteAll(List.of(entity, entity2, entity3));
+                .andExpect(jsonPath("$.length()", is(0)));
     }
 
     /**
