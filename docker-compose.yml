@@ -1,25 +1,30 @@
-version: "3"
-
 services:
   postgres:
-    image: postgres:14.13-alpine
+    image: postgres:18-alpine
     restart: always
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql
     ports:
       - "5432:5432"
     environment:
       POSTGRES_DB: articlesdb
       POSTGRES_USER: articles-user
       POSTGRES_PASSWORD: articles-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U articles-user -d articlesdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   spring-boot-2-jsonb-app:
     image: spring-boot-2-jsonb-app
+    build: .
     restart: always
     ports:
       - "9080:9080"
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     environment:
       DB_URL: 'jdbc:postgresql://postgres:5432/articlesdb'
       DB_USER: articles-user

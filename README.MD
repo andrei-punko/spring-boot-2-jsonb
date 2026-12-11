@@ -11,22 +11,25 @@ Supports CRUD set of operations and R operation with pagination.
 
 - Maven 3
 - JDK 21
+- Docker with Compose plugin (for integration tests and the containerized run)
 
 ## Build an application:
 
     mvn clean install
 
-## Build Docker image with application inside:
+## Start Postgres DB and application in Docker:
 
-    docker build --no-cache ./ -t spring-boot-2-jsonb-app
+    mvn clean package
+    docker compose up --build
 
-## Start two Docker containers - with Postgres DB and application:
+The image packages the jar from `target/`, so build the application first. Compose builds the image, waits for Postgres to become healthy and only then starts the app.
+To rebuild the image from scratch, run `docker compose build --no-cache`.
 
-    docker-compose up
+Postgres 18 uses a different data directory inside the image than the previously used Postgres 14, so when upgrading an existing local setup drop the old volume once: `docker compose down -v`.
 
 ## Link for quick check:
 
-http://localhost:9080/articles
+http://localhost:9080/articles/all
 
 ## Swagger documentation
 

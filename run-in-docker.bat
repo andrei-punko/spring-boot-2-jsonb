@@ -1,3 +1,4 @@
-echo You should build Docker image before running this script. See README for details
+echo Build the application, then start Postgres DB + application containers
 
-docker-compose up
+call mvnw.cmd -B package -DskipTests || exit /b 1
+docker compose up --build

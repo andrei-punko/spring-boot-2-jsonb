@@ -15,7 +15,7 @@ import java.util.stream.Stream;
  */
 public class IntegrationTestInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
-    private static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:14.13-alpine");
+    private static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18-alpine");
 
     @Override
     public void initialize(ConfigurableApplicationContext applicationContext) {
