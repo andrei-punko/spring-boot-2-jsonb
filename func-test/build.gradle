@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.apache.groovy:groovy:4.0.33'
+    implementation 'org.apache.groovy:groovy:6.0.1'
     implementation 'org.apache.groovy:groovy-json:4.0.33'
     implementation 'org.apache.commons:commons-lang3:3.22.0'
 
