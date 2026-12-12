@@ -19,7 +19,6 @@
 		<mapstruct.version>1.6.0</mapstruct.version>
 		<lombok.version>1.18.34</lombok.version>
 		<springdoc.version>1.7.0</springdoc.version>
-		<swagger.version>1.6.12</swagger.version>
 		<testcontainers.version>1.21.4</testcontainers.version>
 		<flyway.version>11.20.3</flyway.version>
 		<postgresql.version>42.7.15</postgresql.version>
@@ -100,11 +99,6 @@
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-ui</artifactId>
 			<version>${springdoc.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>io.swagger</groupId>
-			<artifactId>swagger-annotations</artifactId>
-			<version>${swagger.version}</version>
 		</dependency>
 
 		<!-- DB -->

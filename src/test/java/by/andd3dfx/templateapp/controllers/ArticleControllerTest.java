@@ -492,6 +492,16 @@ class ArticleControllerTest {
     }
 
     @Test
+    public void checkApiDocsContent() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paths['/articles'].get.summary", is("Get articles by location")))
+                .andExpect(jsonPath("$.paths['/articles'].get.responses['400'].description",
+                        is("Neither country nor city is specified")))
+                .andExpect(jsonPath("$.paths['/articles'].post.summary", is("Create new article")));
+    }
+
+    @Test
     public void checkSwaggerUiLinkAvailability() throws Exception {
         mockMvc.perform(get("/swagger-ui/index.html"))
                 .andExpect(status().isOk());
