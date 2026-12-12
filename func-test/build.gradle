@@ -19,15 +19,16 @@ repositories {
 dependencies {
     implementation 'org.apache.groovy:groovy:4.0.33'
     implementation 'org.apache.groovy:groovy-json:4.0.33'
-    implementation 'org.apache.groovy:groovy-xml:4.0.33'
     implementation 'org.apache.commons:commons-lang3:3.22.0'
-    implementation('org.codehaus.groovy.modules.http-builder:http-builder:0.7.1') {
-        exclude group: 'org.codehaus.groovy'
-        exclude group: 'commons-logging'
-    }
 
     testImplementation 'org.spockframework:spock-core:2.5-groovy-4.0'
     testImplementation 'com.athaydes:spock-reports:2.5.1-groovy-4.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.4'
+    testRuntimeOnly 'org.slf4j:slf4j-nop:1.7.36'
+}
+
+tasks.withType(GroovyCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
 
 test {

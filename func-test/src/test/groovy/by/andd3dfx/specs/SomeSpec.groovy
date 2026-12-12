@@ -1,6 +1,5 @@
 package by.andd3dfx.specs
 
-import groovyx.net.http.HttpResponseException
 import org.apache.commons.lang3.RandomStringUtils
 import spock.lang.Specification
 
@@ -48,7 +47,7 @@ class SomeSpec extends Specification {
         then: 'server returns 200 code (ok)'
         assert getResponse.status == 200
         and: 'got 1 record'
-        assert getResponse.responseData.content.size() == 1
+        assert getResponse.responseData.size() == 1
         and: 'title is "Игрок"'
         assert getResponse.responseData[0].title == 'Игрок'
         and: 'location.country is "RU"'
@@ -123,12 +122,7 @@ class SomeSpec extends Specification {
         assert deleteResponse.status == 204
 
         and: 'couldn\'t get deleted article by id, got 404 error instead'
-        try {
-            restClient.get(path: '/articles/' + id)
-            throw new RuntimeException("Should not found deleted article")
-        } catch (HttpResponseException hre) {
-            assert hre.statusCode == 404
-        }
+        assert restClient.get(path: '/articles/' + id).status == 404
     }
 
     def 'Update an article'() {

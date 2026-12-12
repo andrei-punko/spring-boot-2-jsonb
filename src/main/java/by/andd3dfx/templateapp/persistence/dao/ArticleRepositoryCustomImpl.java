@@ -16,7 +16,7 @@ import java.util.List;
 public class ArticleRepositoryCustomImpl implements ArticleRepositoryCustom {
 
     private static final String SELECT_ARTICLES_BY_LOCATION_QUERY =
-            "SELECT * FROM articles a WHERE a.location @> cast(:location as jsonb)";
+            "SELECT * FROM articles a WHERE a.location @> cast(:location as jsonb) ORDER BY a.id";
 
     private final EntityManager em;
     private final ObjectMapper mapper;

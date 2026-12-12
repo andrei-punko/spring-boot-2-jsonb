@@ -89,9 +89,12 @@ curl -i -X DELETE http://localhost:9080/articles/1
 
 ## Run functional tests:
 
+Start the application stack first (see the section above), then:
+
     cd func-test
     ./gradlew clean build
 
+The tests call `http://localhost:9080` and expect the database seeded by the Flyway migrations.
 Check functional test report [here](func-test/build/spock-reports/index.html)
 
 ## Video with description of the project
