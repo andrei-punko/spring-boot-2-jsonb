@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jre-ubi10-minimal
+FROM eclipse-temurin:24-jre-ubi10-minimal
 
 RUN microdnf install -y curl-minimal \
     && microdnf clean all
