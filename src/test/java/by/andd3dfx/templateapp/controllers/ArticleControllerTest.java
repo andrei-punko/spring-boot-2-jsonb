@@ -492,6 +492,32 @@ class ArticleControllerTest {
     }
 
     @Test
+    public void validationErrorResponseHasUnifiedBody() throws Exception {
+        var articleDto = ArticleDto.builder()
+                .text("Some text")
+                .author("Some author")
+                .build();
+
+        mockMvc.perform(post("/articles")
+                        .contentType(APPLICATION_JSON)
+                        .content(json(articleDto)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", containsString("Title should be populated")))
+                .andExpect(jsonPath("$.code", is("BAD_REQUEST")))
+                .andExpect(jsonPath("$.timestamp", notNullValue()));
+    }
+
+    @Test
+    public void malformedJsonResponseHasUnifiedBody() throws Exception {
+        mockMvc.perform(post("/articles")
+                        .contentType(APPLICATION_JSON)
+                        .content("{not a json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message", is("Malformed JSON request")))
+                .andExpect(jsonPath("$.code", is("BAD_REQUEST")));
+    }
+
+    @Test
     public void checkApiDocsContent() throws Exception {
         mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())

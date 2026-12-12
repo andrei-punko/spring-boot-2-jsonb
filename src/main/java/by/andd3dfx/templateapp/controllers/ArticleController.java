@@ -9,7 +9,6 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
-import javax.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
@@ -73,7 +72,6 @@ public class ArticleController {
     @GetMapping("/{id}")
     public ArticleDto readArticle(
         @Parameter(description = "Article's id")
-        @NotNull
         @PathVariable Long id
     ) {
         return articleService.get(id);
@@ -87,7 +85,6 @@ public class ArticleController {
     @PatchMapping("/{id}")
     public ArticleDto updateArticle(
         @Parameter(description = "Article's id")
-        @NotNull
         @PathVariable Long id,
         @Parameter(description = "Updated fields of article")
         @Validated
@@ -105,7 +102,6 @@ public class ArticleController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteArticle(
         @Parameter(description = "Article's id")
-        @NotNull
         @PathVariable Long id
     ) {
         articleService.delete(id);
