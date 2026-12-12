@@ -11,8 +11,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.api.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Slice;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.SortDefault;
 import org.springframework.http.HttpStatus;
@@ -112,7 +112,7 @@ public class ArticleController {
         @ApiResponse(responseCode = "200", description = "Articles successfully retrieved"),
     })
     @GetMapping("/all")
-    public Slice<ArticleDto> readArticlesPaged(
+    public Page<ArticleDto> readArticlesPaged(
             @ParameterObject
             @PageableDefault(size = 50)
             @SortDefault(sort = "title")

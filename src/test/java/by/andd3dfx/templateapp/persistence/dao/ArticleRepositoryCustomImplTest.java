@@ -11,8 +11,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -44,7 +42,6 @@ public class ArticleRepositoryCustomImplTest {
         article.setTitle(title);
         article.setSummary(summary);
         article.setText("any text");
-        article.setTimestamp(LocalDateTime.now());
         article.setAuthor("Pushkin");
         article.setLocation(new Location(country, city));
         return article;

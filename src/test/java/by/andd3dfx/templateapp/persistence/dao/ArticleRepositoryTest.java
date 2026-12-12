@@ -13,8 +13,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -34,9 +32,9 @@ class ArticleRepositoryTest {
 
     @BeforeEach
     public void setup() {
-        entity = buildArticle("Ivan", "HD", LocalDateTime.parse("2010-12-03T10:15:30"));
-        entity2 = buildArticle("Vasily", "HD", LocalDateTime.parse("2011-12-03T10:15:30"));
-        entity3 = buildArticle("Ivan", "4K", LocalDateTime.parse("2012-12-03T10:15:30"));
+        entity = buildArticle("Ivan", "HD");
+        entity2 = buildArticle("Vasily", "HD");
+        entity3 = buildArticle("Ivan", "4K");
         repository.saveAll(List.of(entity, entity2, entity3));
     }
 
@@ -66,12 +64,11 @@ class ArticleRepositoryTest {
         assertThat(articles.get(1).getSummary(), is(entity.getSummary()));
     }
 
-    private static Article buildArticle(String title, String summary, LocalDateTime timestamp) {
+    private static Article buildArticle(String title, String summary) {
         var result = new Article();
         result.setTitle(title);
         result.setSummary(summary);
         result.setText("any text");
-        result.setTimestamp(timestamp);
         result.setAuthor("Some author");
         return result;
     }

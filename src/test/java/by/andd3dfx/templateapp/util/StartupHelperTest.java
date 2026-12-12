@@ -3,6 +3,7 @@ package by.andd3dfx.templateapp.util;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.classic.spi.ILoggingEvent;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
@@ -23,6 +24,12 @@ class StartupHelperTest {
         Logger logger = (Logger) LoggerFactory.getLogger(StartupHelper.class.getCanonicalName());
         logger.addAppender(memoryAppender);
         memoryAppender.start();
+    }
+
+    @AfterEach
+    public void detachAppender() {
+        Logger logger = (Logger) LoggerFactory.getLogger(StartupHelper.class.getCanonicalName());
+        logger.detachAppender(memoryAppender);
     }
 
     @Test

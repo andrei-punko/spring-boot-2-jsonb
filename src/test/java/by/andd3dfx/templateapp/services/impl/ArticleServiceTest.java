@@ -11,10 +11,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Slice;
 import org.springframework.data.domain.Sort;
 
 import java.util.Arrays;
@@ -88,7 +88,6 @@ class ArticleServiceTest {
     void update() {
         final Long ARTICLE_ID = 123L;
         Article article = new Article();
-        Article savedArticle = new Article();
         Optional<Article> optionalArticle = Optional.of(article);
         ArticleUpdateDto articleUpdateDto = new ArticleUpdateDto();
         ArticleDto updatedArticleDto = ArticleDto.builder()
@@ -96,11 +95,11 @@ class ArticleServiceTest {
                 .build();
 
         when(articleRepositoryMock.findById(ARTICLE_ID)).thenReturn(optionalArticle);
-        when(articleRepositoryMock.save(article)).thenReturn(savedArticle);
-        when(articleMapperMock.toArticleDto(savedArticle)).thenReturn(updatedArticleDto);
+        when(articleMapperMock.toArticleDto(article)).thenReturn(updatedArticleDto);
 
-        articleService.update(ARTICLE_ID, articleUpdateDto);
+        var result = articleService.update(ARTICLE_ID, articleUpdateDto);
 
+        assertThat(result, is(updatedArticleDto));
         verify(articleMapperMock).toArticle(articleUpdateDto, article);
     }
 
@@ -123,23 +122,24 @@ class ArticleServiceTest {
     @Test
     void delete() {
         final Long ARTICLE_ID = 123L;
-        when(articleRepositoryMock.existsById(ARTICLE_ID)).thenReturn(true);
+        Article article = new Article();
+        when(articleRepositoryMock.findById(ARTICLE_ID)).thenReturn(Optional.of(article));
 
         articleService.delete(ARTICLE_ID);
 
-        verify(articleRepositoryMock).deleteById(ARTICLE_ID);
+        verify(articleRepositoryMock).delete(article);
     }
 
     @Test
     void deleteAbsentArticle() {
         final Long ARTICLE_ID = 123L;
-        when(articleRepositoryMock.existsById(ARTICLE_ID)).thenReturn(false);
+        when(articleRepositoryMock.findById(ARTICLE_ID)).thenReturn(Optional.empty());
 
         try {
             articleService.delete(ARTICLE_ID);
             fail("Exception should be thrown");
         } catch (ArticleNotFoundException ex) {
-            verify(articleRepositoryMock).existsById(ARTICLE_ID);
+            verify(articleRepositoryMock).findById(ARTICLE_ID);
             assertThat("Wrong message", ex.getMessage(), is("Could not find an article by id=" + ARTICLE_ID));
         }
     }
@@ -152,13 +152,13 @@ class ArticleServiceTest {
         final Pageable pageRequest = PageRequest.of(pageNo, pageSize, Sort.by(sortBy));
 
         final List<Article> articles = Arrays.asList(new Article());
-        final Slice<Article> pagedResult = new PageImpl<>(articles, pageRequest, articles.size());
+        final Page<Article> pagedResult = new PageImpl<>(articles, pageRequest, articles.size());
         final List<ArticleDto> articleDtoList = Arrays.asList(new ArticleDto());
 
         doReturn(pagedResult).when(articleRepositoryMock).findAll(pageRequest);
         doReturn(articleDtoList.get(0)).when(articleMapperMock).toArticleDto(articles.get(0));
 
-        Slice<ArticleDto> result = articleService.getAll(pageRequest);
+        Page<ArticleDto> result = articleService.getAll(pageRequest);
 
         assertThat(result.getContent().size(), is(1));
         assertThat(result.getContent().get(0), is(articleDtoList.get(0)));

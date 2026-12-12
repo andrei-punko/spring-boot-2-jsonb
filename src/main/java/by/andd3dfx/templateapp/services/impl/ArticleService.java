@@ -8,8 +8,8 @@ import by.andd3dfx.templateapp.persistence.dao.ArticleRepository;
 import by.andd3dfx.templateapp.persistence.entities.Article;
 import by.andd3dfx.templateapp.services.IArticleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,24 +44,22 @@ public class ArticleService implements IArticleService {
         return articleRepository.findById(id)
             .map(article -> {
                 articleMapper.toArticle(articleUpdateDto, article);
-                Article savedArticle = articleRepository.save(article);
-                return articleMapper.toArticleDto(savedArticle);
+                return articleMapper.toArticleDto(article);
             }).orElseThrow(() -> new ArticleNotFoundException(id));
     }
 
     @Transactional
     @Override
     public void delete(Long id) {
-        if (articleRepository.existsById(id)) {
-            articleRepository.deleteById(id);
-        } else throw new ArticleNotFoundException(id);
+        Article article = articleRepository.findById(id)
+            .orElseThrow(() -> new ArticleNotFoundException(id));
+        articleRepository.delete(article);
     }
 
     @Transactional(readOnly = true)
     @Override
-    public Slice<ArticleDto> getAll(Pageable pageable) {
-        Slice<Article> pagedResult = articleRepository.findAll(pageable);
-        return pagedResult.map(articleMapper::toArticleDto);
+    public Page<ArticleDto> getAll(Pageable pageable) {
+        return articleRepository.findAll(pageable).map(articleMapper::toArticleDto);
     }
 
     @Transactional(readOnly = true)

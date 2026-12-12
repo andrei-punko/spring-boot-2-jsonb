@@ -15,8 +15,9 @@ import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 import com.vladmihalcea.hibernate.type.json.JsonStringType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.Type;
 import org.hibernate.annotations.TypeDef;
 import org.hibernate.annotations.TypeDefs;
@@ -24,7 +25,8 @@ import org.hibernate.annotations.TypeDefs;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "articles")
 @TypeDefs({
@@ -47,9 +49,6 @@ public class Article {
 
     @Column
     private String text;
-
-    @Column(name = "ts")
-    private LocalDateTime timestamp;
 
     @Column
     private String author;
