@@ -1,7 +1,7 @@
 package by.andd3dfx.specs
 
 import groovyx.net.http.HttpResponseException
-import org.apache.commons.lang.RandomStringUtils
+import org.apache.commons.lang3.RandomStringUtils
 import spock.lang.Specification
 
 import static by.andd3dfx.configs.Configuration.restClient
