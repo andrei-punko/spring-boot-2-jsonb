@@ -20,7 +20,7 @@
 		<lombok.version>1.18.34</lombok.version>
 		<springdoc.version>1.7.0</springdoc.version>
 		<testcontainers.version>1.21.4</testcontainers.version>
-		<flyway.version>11.20.3</flyway.version>
+		<flyway.version>13.13.0</flyway.version>
 		<postgresql.version>42.7.15</postgresql.version>
 		<logback.version>1.2.13</logback.version>
 	</properties>
