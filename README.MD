@@ -1,8 +1,8 @@
 # Spring Boot app with example of Postgres JSONB data type usage
 
 ![Java CI with Maven](https://github.com/andrei-punko/spring-boot-2-jsonb/workflows/Java%20CI%20with%20Maven/badge.svg)
-[![Coverage](.github/badges/jacoco.svg)](https://github.com/andrei-punko/spring-boot-2-jsonb/actions/workflows/maven.yml)
-[![Branches](.github/badges/branches.svg)](https://github.com/andrei-punko/spring-boot-2-jsonb/actions/workflows/maven.yml)
+[![Coverage](.github/badges/jacoco.svg)](https://github.com/andrei-punko/spring-boot-2-jsonb/actions/workflows/test-coverage.yml)
+[![Branches](.github/badges/branches.svg)](https://github.com/andrei-punko/spring-boot-2-jsonb/actions/workflows/test-coverage.yml)
 
 Includes web-server on port 9080 with `/articles` endpoint exposed.  
 Supports CRUD set of operations and R operation with pagination.
@@ -104,7 +104,7 @@ Start the application stack first (see the section above), then:
     ./gradlew clean build
 
 The tests call `http://localhost:9080` and expect the database seeded by the Flyway migrations.
-Check functional test report [here](func-test/build/spock-reports/index.html)
+Check the functional test report at `func-test/build/spock-reports/index.html`.
 
 ## Video with description of the project
 
