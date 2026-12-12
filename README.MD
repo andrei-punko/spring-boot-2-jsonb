@@ -7,6 +7,8 @@
 Includes web-server on port 9080 with `/articles` endpoint exposed.  
 Supports CRUD set of operations and R operation with pagination.
 
+The project intentionally stays on Spring Boot 2.7 — the last 2.x line, whose OSS support ended in November 2023 — to show JSONB usage on Boot 2. A Spring Boot 3 version is available [here](https://github.com/andrei-punko/spring-boot-3-jsonb).
+
 ## Prerequisites:
 
 - Maven 3
@@ -26,6 +28,13 @@ The image packages the jar from `target/`, so build the application first. Compo
 To rebuild the image from scratch, run `docker compose build --no-cache`.
 
 Postgres 18 uses a different data directory inside the image than the previously used Postgres 14, so when upgrading an existing local setup drop the old volume once: `docker compose down -v`.
+
+## Run the jar locally:
+
+    java -jar target/spring-boot-2-jsonb-0.0.1-SNAPSHOT.jar
+
+By default it connects to `jdbc:postgresql://localhost:5432/articlesdb` with the same credentials as the Compose stack; override them with `DB_URL`, `DB_USER`, `DB_PASSWORD`.
+Add `--spring.profiles.active=dev` to log generated SQL queries.
 
 ## Link for quick check:
 
