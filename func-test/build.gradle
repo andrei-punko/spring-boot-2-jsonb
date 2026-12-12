@@ -18,7 +18,7 @@ repositories {
 
 dependencies {
     implementation 'org.apache.groovy:groovy:4.0.33'
-    implementation 'org.apache.groovy:groovy-json:4.0.33'
+    implementation 'org.apache.groovy:groovy-json:6.0.1'
     implementation 'org.apache.commons:commons-lang3:3.22.0'
 
     testImplementation 'org.spockframework:spock-core:2.5-groovy-4.0'
