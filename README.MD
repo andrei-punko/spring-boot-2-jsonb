@@ -2,7 +2,6 @@
 
 ![Java CI with Maven](https://github.com/andrei-punko/spring-boot-2-jsonb/workflows/Java%20CI%20with%20Maven/badge.svg)
 [![Coverage](.github/badges/jacoco.svg)](https://github.com/andrei-punko/spring-boot-2-jsonb/actions/workflows/test-coverage.yml)
-[![Branches](.github/badges/branches.svg)](https://github.com/andrei-punko/spring-boot-2-jsonb/actions/workflows/test-coverage.yml)
 
 Includes web-server on port 9080 with `/articles` endpoint exposed.  
 Supports CRUD set of operations and R operation with pagination.
